@@ -1,0 +1,9 @@
+def calculate_tax(subtotal):
+    return subtotal * TAX
+
+def calculate_total(salesTax, subtotal):
+    return subtotal + salesTax
+
+def print_salutation():
+    return "\n--- HEB --- Have a great day!\n"
+
