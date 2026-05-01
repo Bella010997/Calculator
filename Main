@@ -1,0 +1,60 @@
+TAX = 0.07
+
+def main():
+
+    items = []   # <-- LIST of DICTIONARIES (Name + Price together)
+
+    print("Enter your items. Type 'done' when finished.\n")
+
+    while True:
+        name = input("Enter item name (or 'done'): ")
+
+        if name.lower() == "done":
+            break
+
+        # Price input with validation
+        price = input(f"Enter price for {name}: ")
+        while True:
+            try:
+                price = float(price)
+                if price <= 0:
+                    print("Not a valid answer.")
+                    price = input(f"Enter price for {name}: ")
+                else:
+                    break
+            except:
+                print("Not a valid answer.")
+                price = input(f"Enter price for {name}: ")
+
+        # Add to list as a DICTIONARY
+        items.append({"name": name, "price": price})
+
+    # Calculate subtotal using list of dictionaries
+    subtotal = sum(item["price"] for item in items)
+    salesTax = calculate_tax(subtotal)
+    total = calculate_total(salesTax, subtotal)
+
+    # Write receipt
+    reciptfile = open("receipt.txt", "w")
+
+    reciptfile.write("----- HEB -----\n")
+    reciptfile.write("-- Store 2025 --\n")
+    reciptfile.write("114 Doodle Ln\n\n")
+
+    reciptfile.write("Items Purchased:\n")
+
+    for item in items:
+        reciptfile.write(f"{item['name']}: ${item['price']:.2f}\n")
+
+    reciptfile.write(f"\nSubtotal: ${subtotal:.2f}\n")
+    reciptfile.write(f"Sales Tax: ${salesTax:.2f}\n")
+    reciptfile.write(f"Total: ${total:.2f}\n")
+    reciptfile.write(print_salutation())
+    reciptfile.close()
+
+    # Print summary
+    print("\n----- Transaction Summary -----")
+    print(f"Subtotal: ${subtotal:.2f}")
+    print(f"Sales Tax: ${salesTax:.2f}")
+    print(f"Total: ${total:.2f}")
+    print(print_salutation())
